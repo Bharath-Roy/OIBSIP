@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Browser Chat Application</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="joinPanel" class="join-panel" aria-labelledby="joinTitle">
+        <div>
+          <p class="eyebrow">OIBSIP Python Task</p>
+          <h1 id="joinTitle">Browser Chat</h1>
+          <p class="intro">Join a realtime chat room and exchange messages instantly.</p>
+        </div>
+
+        <form id="joinForm" class="join-form">
+          <label for="usernameInput">Display name</label>
+          <div class="join-row">
+            <input id="usernameInput" type="text" maxlength="24" placeholder="Enter your name" autocomplete="name" required>
+            <button type="submit">Join</button>
+          </div>
+          <p id="joinError" class="error-text" role="alert"></p>
+        </form>
+      </section>
+
+      <section id="chatPanel" class="chat-panel hidden" aria-label="Chat room">
+        <header class="chat-header">
+          <div>
+            <p class="eyebrow">Realtime Room</p>
+            <h1>Browser Chat</h1>
+          </div>
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span id="userCount">1 online</span>
+          </div>
+        </header>
+
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <p id="typingStatus" class="typing-status"></p>
+
+        <form id="messageForm" class="message-form">
+          <input id="messageInput" type="text" maxlength="500" placeholder="Type a message..." autocomplete="off">
+          <button type="submit">Send</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="{{ url_for('static', filename='chat.js') }}"></script>
+  </body>
+</html>
